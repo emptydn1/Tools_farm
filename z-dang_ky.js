@@ -237,7 +237,7 @@ async function waitUntilAllMatch(hosts, templatePath) {
         setupKeyboard();
 
         let pathMatch = "C:\\Users\\huy\\Desktop\\Tools_farm\\z-match-img\\z-tai_khoan\\dang_ky"
-        console.log(accounts);
+        // console.log(accounts);
 
 
         const hosts = ports.map(port => `127.0.0.1:${port}`);
