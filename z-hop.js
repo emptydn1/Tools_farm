@@ -4,7 +4,7 @@ import sharp from "sharp";
 import { sleep } from './utils/utils.js';
 import { findMatchingRegionsAndroids } from './utils/opencvNodejs.js';
 import readline from "readline";
-import Tesseract from "tesseract.js";
+// import Tesseract from "tesseract.js";
 
 
 function runAdb(args) {
@@ -108,8 +108,8 @@ function setupKeyboard() {
         await connectAll();
         let pathMatch = "C:\\Users\\huy\\Desktop\\Tools_farm\\z-match-img\\z-hoa_dang"
 
-        const worker = await Tesseract.createWorker("vie");
-        await worker.setParameters({ tessedit_pageseg_mode: Tesseract.PSM.SINGLE_LINE });
+        // const worker = await Tesseract.createWorker("vie");
+        // await worker.setParameters({ tessedit_pageseg_mode: Tesseract.PSM.SINGLE_LINE });
 
         const workerPromises = [];
 
@@ -141,7 +141,6 @@ function setupKeyboard() {
                             })
                             .toBuffer();
 
-                        // Tìm các điểm khớp template
                         const { matchedPoints: click_hoa_dang } = await findMatchingRegionsAndroids({
                             buffer: hoa_dang_buffer,
                             templateImages: [`${pathMatch}\\hop.png`].filter(item => !exclude.includes(item)),
@@ -173,7 +172,7 @@ function setupKeyboard() {
         }
 
         await Promise.all(workerPromises);
-        await worker.terminate();
+        // await worker.terminate();
 
         console.log("Tất cả đã dừng!");
         process.exit(0);
