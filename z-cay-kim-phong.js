@@ -208,24 +208,24 @@ let nv3 = async (host) => {
 
 let tangSucManhSinhKhi = async (host) => {
     await tap(host, 60, 60);
-    await sleep(500);
+    await sleep(700);
     await tap(host, 455, 440);
-    await sleep(500);
+    await sleep(700);
 
     // sức mạnh
     await tap(host, 680, 195);
-    await sleep(500);
+    await sleep(700);
     // await input_text(host, "130");
     await input_text(host, "80");
 
     // sinh khí
     await tap(host, 680, 223);
-    await sleep(500);
+    await sleep(700);
     await input_text(host, "9999");
 
-    await sleep(500);
+    await sleep(700);
     await tap(host, 710, 420);
-    await sleep(500);
+    await sleep(700);
     await tap(host, 870, 95);
 }
 
