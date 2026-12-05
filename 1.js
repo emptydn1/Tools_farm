@@ -221,11 +221,11 @@ async function swipe(host, x1, y1, x2, y2, duration = 300) {
 
 
 
-    // await connectAll();
+    await connectAll();
     // // let buffer = fs.readFileSync('./z-match-img/z-cay-kim-phong/kim_phong/temp/1.png')
-    let buffer = fs.readFileSync(`./111222.png`)
-    // let host = "127.0.0.1:16448";
-    // const buffer = await runAdb(["-s", "127.0.0.1:16448", "exec-out", "screencap", "-p"]);
+    // let buffer = fs.readFileSync(`./111222.png`)
+    let host = "127.0.0.1:16448";
+    const buffer = await runAdb(["-s", "127.0.0.1:16448", "exec-out", "screencap", "-p"]);
     // // const metadata = await sharp(buffer).metadata();
 
     // await swipe(host, 115, 295, 115, 0, 2000);
@@ -236,16 +236,16 @@ async function swipe(host, x1, y1, x2, y2, duration = 300) {
 
     // // console.log(metadata.height);
 
-    const pngBuffer = await sharp(buffer)
-        .extract({ top: 68, left: 451, width: 58, height: 61 })
-        .toBuffer();
+    // const pngBuffer = await sharp(buffer)
+    //     .extract({ top: 68, left: 451, width: 58, height: 61 })
+    //     .toBuffer();
 
     // let i = 1;
     // while (fs.existsSync(`./zzzzzzzzzzzzzzzzzzzz6x/${i}.png`)) i++;
     // fs.writeFileSync(`./zzzzzzzzzzzzzzzzzzzz6x/${i}.png`, buffer);
 
-    fs.writeFileSync(`./111111.png`, pngBuffer);
-    // fs.writeFileSync(`./111222.png`, buffer);
+    // fs.writeFileSync(`./111111.png`, pngBuffer);
+    fs.writeFileSync(`./111222.png`, buffer);
 
 
 
