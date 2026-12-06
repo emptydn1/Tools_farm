@@ -66,10 +66,10 @@ const data = JSON.parse(fs.readFileSync("C:\\Users\\huy\\Desktop\\Tools_farm\\z-
 // const ports = [16448, 16480, 16512, 16544, 16576, 16608, 16640, 16672, 16704, 16736, 16768, 16800, 16832, 16864, 16896, 16928];
 const ports = [
     16448,
-    16480, 16512, 16544, 16576,
-    16608, 16640, 16672, 16704, 16736,
-    16768, 16800, 16832, 16864, 16896,
-    16928, 16960, 16992, 17024, 17056
+    // 16480, 16512, 16544, 16576,
+    // 16608, 16640, 16672, 16704, 16736,
+    // 16768, 16800, 16832, 16864, 16896,
+    // 16928, 16960, 16992, 17024, 17056
 ]
 
 
@@ -144,7 +144,7 @@ function setupKeyboard() {
                         const { matchedPoints: click_hoa_dang } = await findMatchingRegionsAndroids({
                             buffer: hoa_dang_buffer,
                             templateImages: [`${pathMatch}\\hop.png`].filter(item => !exclude.includes(item)),
-                            matchThreshold: 0.8,
+                            matchThreshold: 0.6,
                         });
 
                         if (click_hoa_dang.length > 0) {
@@ -156,7 +156,9 @@ function setupKeyboard() {
                             }
                         }
 
-                        await sleep(5000);
+                        await sleep(3000);
+
+                        await tap(host, 60, 385);
                     } catch (e) {
                         console.error(`[${host}] Error:`, e.toString());
                     }
