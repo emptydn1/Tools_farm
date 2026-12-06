@@ -156,7 +156,7 @@ function setupKeyboard() {
                             }
                         }
 
-                        await sleep(3000);
+                        await sleep(3500);
 
                         await tap(host, 60, 385);
                     } catch (e) {
