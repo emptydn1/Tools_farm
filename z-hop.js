@@ -144,7 +144,7 @@ function setupKeyboard() {
                         const { matchedPoints: click_hoa_dang } = await findMatchingRegionsAndroids({
                             buffer: hoa_dang_buffer,
                             templateImages: [`${pathMatch}\\hop.png`].filter(item => !exclude.includes(item)),
-                            matchThreshold: 0.6,
+                            matchThreshold: 0.8,
                         });
 
                         if (click_hoa_dang.length > 0) {
@@ -154,11 +154,11 @@ function setupKeyboard() {
                             for (const { x, y, mathImagePath } of matchedFilter) {
                                 await tap(host, x + 250, y + 110);
                             }
+                            await sleep(4000);
                         }
 
-                        await sleep(4000);
-
                         await tap(host, 60, 385);
+                        await sleep(1000)
                     } catch (e) {
                         console.error(`[${host}] Error:`, e.toString());
                     }
