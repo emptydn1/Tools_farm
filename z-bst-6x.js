@@ -384,6 +384,7 @@ async function runToDoiUntilCheck({ host, TARGET_IMAGE, todoiList, checkGameStar
         } else {
             await tap(host, 60, 385);   // click ra ngoai goc 8h
             await tap(host, 60, 385);   // click ra ngoai goc 8h
+            await tap(host, 325, 90);   // click tat popup
 
             await sleep(500);
             await tap(host, 60, 190);   // tab nv
@@ -943,6 +944,7 @@ async function runPort(indexPort, port, accounts, templatePath) {
                                         } else {
                                             await tap(host, 60, 385);   // click ra ngoai goc 8h
                                             await tap(host, 60, 385);   // click ra ngoai goc 8h
+                                            await tap(host, 325, 90);   // click tat popup
 
                                             await sleep(500);
                                             await tap(host, 60, 190);   // tab nv
