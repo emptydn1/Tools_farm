@@ -154,11 +154,11 @@ function setupKeyboard() {
                             for (const { x, y, mathImagePath } of matchedFilter) {
                                 await tap(host, x + 250, y + 110);
                             }
-                            await sleep(4000);
+                            await sleep(3500);
                         }
 
                         await tap(host, 60, 385);
-                        await sleep(1000)
+                        await sleep(300)
                     } catch (e) {
                         console.error(`[${host}] Error:`, e.toString());
                     }
