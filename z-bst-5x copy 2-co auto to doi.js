@@ -264,9 +264,9 @@ let nhan_tra_nv_bst = async (host) => {
 
 let logout = async (host) => {
     await sleep(500)
-    await tap(host, 60, 385);   // click ra ngoai goc 8h
+    await tap(host, 30, 385);   // click ra ngoai goc 8h
     await sleep(800)
-    await tap(host, 60, 385);   // click ra ngoai goc 8h
+    await tap(host, 30, 385);   // click ra ngoai goc 8h
     await sleep(800)
     await tap(host, 946, 257)
     await sleep(800);
@@ -332,9 +332,9 @@ async function runToDoiUntilCheck({ host, TARGET_IMAGE, todoiList, checkGameStar
         if (target) {
             await tap(host, target.x + 540 + 220, target.y + 85);
             await sleep(500)
-            await tap(host, 60, 385);   // click ra ngoai goc 8h
+            await tap(host, 30, 385);   // click ra ngoai goc 8h
             await sleep(500)
-            await tap(host, 60, 385);   // click ra ngoai goc 8h
+            await tap(host, 30, 385);   // click ra ngoai goc 8h
         }
 
         // // lần 2
@@ -353,9 +353,9 @@ async function runToDoiUntilCheck({ host, TARGET_IMAGE, todoiList, checkGameStar
         //         // console.log(target.x + 540 + 220, target.y + 85);
         //         await tap(host, target.x + 540 + 220, target.y + 85);
         //         await sleep(500)
-        //         await tap(host, 60, 385);   // click ra ngoai goc 8h
+        //         await tap(host, 30, 385);   // click ra ngoai goc 8h
         //         await sleep(500)
-        //         await tap(host, 60, 385);   // click ra ngoai goc 8h
+        //         await tap(host, 30, 385);   // click ra ngoai goc 8h
         //     }
         // }
 
@@ -372,14 +372,14 @@ async function runToDoiUntilCheck({ host, TARGET_IMAGE, todoiList, checkGameStar
         });
 
         if (matchedPoints2.length > 0) {
-            await tap(host, 60, 385);   // click ra ngoai goc 8h
-            await tap(host, 60, 385);   // click ra ngoai goc 8h
+            await tap(host, 30, 385);   // click ra ngoai goc 8h
+            await tap(host, 30, 385);   // click ra ngoai goc 8h
             await sleep(500);
             await tap(host, 60, 190);   // tab nv
             done = true; // check_to_doi thành công
         } else {
-            await tap(host, 60, 385);   // click ra ngoai goc 8h
-            await tap(host, 60, 385);   // click ra ngoai goc 8h
+            await tap(host, 30, 385);   // click ra ngoai goc 8h
+            await tap(host, 30, 385);   // click ra ngoai goc 8h
             await tap(host, 325, 90);   // click tat popup
 
             await sleep(500);
@@ -917,8 +917,8 @@ async function runPort(indexPort, port, accounts, templatePath) {
                                     });
 
                                     if (matchedPoints2.length > 0) {
-                                        await tap(host, 60, 385);   // click ra ngoai goc 8h
-                                        await tap(host, 60, 385);   // click ra ngoai goc 8h
+                                        await tap(host, 30, 385);   // click ra ngoai goc 8h
+                                        await tap(host, 30, 385);   // click ra ngoai goc 8h
                                         await sleep(500);
                                         await tap(host, 60, 190);   // tab nv
                                     } else {
@@ -946,11 +946,11 @@ async function runPort(indexPort, port, accounts, templatePath) {
                                         if (target) {
                                             await tap(host, target.x + 540 + 220, target.y + 85);
                                             await sleep(500)
-                                            await tap(host, 60, 385);   // click ra ngoai goc 8h
-                                            await tap(host, 60, 385);   // click ra ngoai goc 8h
+                                            await tap(host, 30, 385);   // click ra ngoai goc 8h
+                                            await tap(host, 30, 385);   // click ra ngoai goc 8h
                                         } else {
-                                            await tap(host, 60, 385);   // click ra ngoai goc 8h
-                                            await tap(host, 60, 385);   // click ra ngoai goc 8h
+                                            await tap(host, 30, 385);   // click ra ngoai goc 8h
+                                            await tap(host, 30, 385);   // click ra ngoai goc 8h
                                             await tap(host, 325, 90);   // click tat popup
 
                                             await sleep(500);
