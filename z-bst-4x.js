@@ -275,8 +275,12 @@ let logout = async (host) => {
     await sleep(500);
 }
 
-async function waitUntilMatch({ deviceId, region, templateImages, matchThreshold = 0.8, interval = 300 }) {
+async function waitUntilMatch({ deviceId, region, templateImages, matchThreshold = 0.8, interval = 300, onEachLoop = null }) {
     while (true) {
+        if (typeof onEachLoop === 'function') {
+            await onEachLoop();
+        }
+
         const result = await captureAndMatch({ deviceId, region, templateImages, matchThreshold });
 
         if (result.length > 0) {
