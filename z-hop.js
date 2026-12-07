@@ -172,8 +172,6 @@ function setupKeyboard() {
                             }
                         }
 
-
-                        await tap(host, 60, 385);
                         await sleep(300)
                     } catch (e) {
                         console.error(`[${host}] Error:`, e.toString());
