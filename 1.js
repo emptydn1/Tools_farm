@@ -221,11 +221,11 @@ async function swipe(host, x1, y1, x2, y2, duration = 300) {
 
 
 
-    // await connectAll();
+    await connectAll();
     // // let buffer = fs.readFileSync('./z-match-img/z-cay-kim-phong/kim_phong/temp/1.png')
     // let buffer = fs.readFileSync(`./111222.png`)
     let host = "127.0.0.1:16448";
-    // const buffer = await runAdb(["-s", "127.0.0.1:16448", "exec-out", "screencap", "-p"]);
+    const buffer = await runAdb(["-s", "127.0.0.1:16448", "exec-out", "screencap", "-p"]);
     // // const metadata = await sharp(buffer).metadata();
 
 
@@ -294,35 +294,30 @@ async function swipe(host, x1, y1, x2, y2, duration = 300) {
     // const buffer = await runAdb(["-s", "127.0.0.1:16448", "exec-out", "screencap", "-p"]);
     // const basePath = `C:\\Users\\huy\\Desktop\\Tools_farm\\z-match-img\\z-cay-kim-phong`
 
-    let pathMatch = "C:\\Users\\huy\\Desktop\\Tools_farm\\z-match-img\\z-hoa_dang"
-    const filePath = path.join(pathMatch, "temp", "111222.png");
-
-    const base = sharp(filePath);
+    // const checkGameStartPath = `${resourcePath}\\check-vao-game`;
+    const base = sharp("./111222.png");
     const metadata = await base.metadata();
     const pngBuffer = await base.clone()
         .extract({
-            left: 250,
-            top: 110,
-            width: metadata.width - 250,
-            height: metadata.height - 110,
+            top: 68, left: 451, width: 58, height: 61
         })
         .toBuffer();
 
     fs.writeFileSync("1xx.png", pngBuffer);
-    const { matchedPoints } = await findMatchingRegionsAndroids({
-        buffer: pngBuffer,
-        templateImages: [`${pathMatch}\\hop.png`],
-        matchThreshold: 0.7,
-        // drawType: 'drawLine'
-    });
+    // const { matchedPoints } = await findMatchingRegionsAndroids({
+    //     buffer: pngBuffer,
+    //     templateImages: [`${pathMatch}\\hop.png`],
+    //     matchThreshold: 0.7,
+    //     // drawType: 'drawLine'
+    // });
 
-    if (matchedPoints.length > 0) {
-        const seen = new Set();
-        let matchedFilter = matchedPoints.filter(point => !seen.has(point.mathImagePath) && seen.add(point.mathImagePath));
+    // if (matchedPoints.length > 0) {
+    //     const seen = new Set();
+    //     let matchedFilter = matchedPoints.filter(point => !seen.has(point.mathImagePath) && seen.add(point.mathImagePath));
 
-        console.log(matchedFilter);
-        console.log(matchedPoints);
-    }
+    //     console.log(matchedFilter);
+    //     console.log(matchedPoints);
+    // }
 })()
 
 
