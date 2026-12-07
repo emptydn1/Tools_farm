@@ -278,8 +278,12 @@ let logout = async (host) => {
     await sleep(500);
 }
 
-async function waitUntilMatch({ deviceId, region, templateImages, matchThreshold = 0.8, interval = 300 }) {
+async function waitUntilMatch({ deviceId, region, templateImages, matchThreshold = 0.8, interval = 300, onEachLoop = null }) {
     while (true) {
+        if (typeof onEachLoop === 'function') {
+            await onEachLoop();
+        }
+
         const result = await captureAndMatch({ deviceId, region, templateImages, matchThreshold });
 
         if (result.length > 0) {
@@ -290,6 +294,7 @@ async function waitUntilMatch({ deviceId, region, templateImages, matchThreshold
         await sleep(interval)
     }
 }
+
 
 
 async function runToDoiUntilCheck({ host, TARGET_IMAGE, todoiList, checkGameStartPath }) {
@@ -822,8 +827,12 @@ async function runPort(indexPort, port, accounts, templatePath) {
                                     deviceId: host,
                                     region: { left: 150, top: 50, width: 180, height: 50 },
                                     templateImages: [`${checkGameStartPath}\\luyen-cong.png`],
-                                    matchThreshold: 0.8
+                                    matchThreshold: 0.8,
+                                    onEachLoop: async () => {
+                                        await tap(host, 30, 385);   // click ra ngoai goc 8h
+                                    },
                                 });
+
 
                                 await sleep(1000);
 
