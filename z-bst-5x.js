@@ -359,7 +359,7 @@ async function runToDoiUntilCheck({ host, TARGET_IMAGE, todoiList, checkGameStar
         //     }
         // }
 
-
+        await tap(host, 30, 385);   // click ra ngoai goc 8h
         await sleep(1000);
         await tap(host, 175, 185); // to doi
         await sleep(1000);
