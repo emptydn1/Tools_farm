@@ -1,10 +1,4 @@
-socks5://45.38.107.97:6014@gxuxruss:6p28orm6po7i
-socks5://198.23.243.226:6361@gxuxruss:6p28orm6po7i
-socks5://38.154.185.97:6370@gxuxruss:6p28orm6po7i
-socks5://198.46.161.42:5092@gxuxruss:6p28orm6po7i
-socks5://64.137.10.153:5803@gxuxruss:6p28orm6po7i
-socks5://104.164.49.38:7693@gxuxruss:6p28orm6po7i
-socks5://23.26.71.145:5628@gxuxruss:6p28orm6po7i
-socks5://104.239.107.47:5699@gxuxruss:6p28orm6po7i
-socks5://23.27.208.120:5830@gxuxruss:6p28orm6po7i
-socks5://23.229.19.94:8689@gxuxruss:6p28orm6po7i
+socks5://160.30.193.137:2412:9cQVyHKBg:DbQRUt51W
+socks5://103.77.215.247:9670:9xCl9z7H:KVaxwuH8eS1k
+socks5://103.77.215.54:3559:7z1MVYQjfOg:gxtceBKkVeG2
+socks5://160.187.2.160:3695:kacFcdFGX:wCivr44bOiv
