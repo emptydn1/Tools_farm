@@ -15,6 +15,22 @@ const ports = [
     17216,
 ];
 
+
+const portsStop = [
+    16448,
+    16480,
+    16512, 16544, 16576,
+    16608, 16640, 16672, 16704, 16736,
+    16768, 16800, 16832, 16864, 16896,
+    16928, 16960, 16992, 17024, 1705,
+    17088,
+    17120,
+    17152,
+    17184,
+    17216,
+];
+
+
 const filePath = "C:\\Users\\huy\\Desktop\\Tools_farm\\data\\proxy.txt";
 const adbProxyPath = "C:\\Users\\huy\\Desktop\\Tools_farm\\data\\adbProxy.apk";
 
@@ -73,7 +89,7 @@ function readlineSetup() {
                 await runTask('runProxyFromFile', () => runProxyFromFile(filePath, ports));
                 break;
             case '3':
-                await runTask('stopVpn', () => stopVpn(ports));
+                await runTask('stopVpn', () => stopVpn(portsStop));
                 break;
             case 'q':
                 console.log('Đang thoát...');
