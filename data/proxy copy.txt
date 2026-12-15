@@ -4,3 +4,15 @@ socks5://160.22.173.0:10102@cOHCHe:iZVBPG
 socks5://160.30.190.123:20624@cOHCHe:iZVBPG
 socks5://203.175.96.158:23857@cOHCHe:iZVBPG
 socks5://203.175.96.173:25164@cOHCHe:iZVBPG
+
+
+socks5://45.38.107.97:6014@gxuxruss:6p28orm6po7i
+socks5://198.23.243.226:6361@gxuxruss:6p28orm6po7i
+socks5://38.154.185.97:6370@gxuxruss:6p28orm6po7i
+socks5://198.46.161.42:5092@gxuxruss:6p28orm6po7i
+socks5://64.137.10.153:5803@gxuxruss:6p28orm6po7i
+socks5://104.164.49.38:7693@gxuxruss:6p28orm6po7i
+socks5://23.26.71.145:5628@gxuxruss:6p28orm6po7i
+socks5://104.239.107.47:5699@gxuxruss:6p28orm6po7i
+socks5://23.27.208.120:5830@gxuxruss:6p28orm6po7i
+socks5://23.229.19.94:8689@gxuxruss:6p28orm6po7i
