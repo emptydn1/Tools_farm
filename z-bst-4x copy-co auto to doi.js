@@ -574,7 +574,7 @@ async function runPort(indexPort, port, accounts, templatePath) {
                     // kiểm tra hiển thị cẩm nang chưa
                     const buffer = await runAdb(["-s", host, "exec-out", "screencap", "-p"]);
                     const pngBuffer1 = await sharp(buffer)
-                        .extract({ left: 50, top: 50, width: 200, height: 70 })
+                        .extract({ top: 77, left: 78, width: 193, height: 46 })
                         .toBuffer();
                     const { matchedPoints: camnang } = await findMatchingRegionsAndroids({
                         buffer: pngBuffer1,
@@ -694,7 +694,7 @@ async function runPort(indexPort, port, accounts, templatePath) {
                             // kiểm tra hiển thị cẩm nang chưa
                             const buffer = await runAdb(["-s", host, "exec-out", "screencap", "-p"]);
                             const pngBuffer1 = await sharp(buffer)
-                                .extract({ left: 50, top: 50, width: 200, height: 70 })
+                                .extract({ top: 77, left: 78, width: 193, height: 46 })
                                 .toBuffer();
                             const { matchedPoints: camnang } = await findMatchingRegionsAndroids({
                                 buffer: pngBuffer1,

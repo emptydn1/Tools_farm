@@ -225,22 +225,22 @@ async function swipe(host, x1, y1, x2, y2, duration = 300) {
     // // let buffer = fs.readFileSync('./z-match-img/z-cay-kim-phong/kim_phong/temp/1.png')
     // let buffer = fs.readFileSync(`./111222.png`)
     let host = "127.0.0.1:16448";
-    const buffer = await runAdb(["-s", "127.0.0.1:16448", "exec-out", "screencap", "-p"]);
-    // // const metadata = await sharp(buffer).metadata();
+    // const buffer = await runAdb(["-s", "127.0.0.1:16448", "exec-out", "screencap", "-p"]);
+    // // // const metadata = await sharp(buffer).metadata();
 
 
 
 
 
-    // // console.log(metadata.height);
+    // // // console.log(metadata.height);
 
     // const pngBuffer = await sharp(buffer)
-    //     .extract({ top: 68, left: 451, width: 58, height: 61 })
+    //     .extract({ left: 70, top: 50, width: 200, height: 70 })
     //     .toBuffer();
 
-    // let i = 1;
-    // while (fs.existsSync(`./zzzzzzzzzzzzzzzzzzzz6x/${i}.png`)) i++;
-    // fs.writeFileSync(`./zzzzzzzzzzzzzzzzzzzz6x/${i}.png`, buffer);
+    // // let i = 1;
+    // // while (fs.existsSync(`./zzzzzzzzzzzzzzzzzzzz6x/${i}.png`)) i++;
+    // // fs.writeFileSync(`./zzzzzzzzzzzzzzzzzzzz6x/${i}.png`, buffer);
 
     // fs.writeFileSync(`./111111.png`, pngBuffer);
     // fs.writeFileSync(`./111222.png`, buffer);
@@ -290,34 +290,29 @@ async function swipe(host, x1, y1, x2, y2, duration = 300) {
 
 
 
+    const resourcePath = `C:\\Users\\huy\\Desktop\\Tools_farm\\z-match-img\\z-lam_bst`;
+    const camNangPath = `${resourcePath}\\cam-nang`;
 
-    // const buffer = await runAdb(["-s", "127.0.0.1:16448", "exec-out", "screencap", "-p"]);
-    // const basePath = `C:\\Users\\huy\\Desktop\\Tools_farm\\z-match-img\\z-cay-kim-phong`
+    const buffer = await runAdb(["-s", "127.0.0.1:16448", "exec-out", "screencap", "-p"]);
 
-    // const checkGameStartPath = `${resourcePath}\\check-vao-game`;
-    const base = sharp("./111222.png");
-    const metadata = await base.metadata();
-    const pngBuffer = await base.clone()
-        .extract({
-            top: 68, left: 451, width: 58, height: 61
-        })
+    const pngBuffer1 = await sharp(buffer)
+        .extract({ top: 77, left: 78, width: 193, height: 46 })
         .toBuffer();
+    fs.writeFileSync(`./111111.png`, pngBuffer1);
 
-    fs.writeFileSync("1xx.png", pngBuffer);
-    // const { matchedPoints } = await findMatchingRegionsAndroids({
-    //     buffer: pngBuffer,
-    //     templateImages: [`${pathMatch}\\hop.png`],
-    //     matchThreshold: 0.7,
-    //     // drawType: 'drawLine'
-    // });
+    const { matchedPoints: camnang } = await findMatchingRegionsAndroids({
+        buffer: pngBuffer1,
+        templateImages: [`${camNangPath}\\b1_cam_nang.png`],
+        matchThreshold: 0.8,
+    });
 
-    // if (matchedPoints.length > 0) {
-    //     const seen = new Set();
-    //     let matchedFilter = matchedPoints.filter(point => !seen.has(point.mathImagePath) && seen.add(point.mathImagePath));
+    if (camnang.length > 0) {
+        console.log("xxx");
 
-    //     console.log(matchedFilter);
-    //     console.log(matchedPoints);
-    // }
+        await tap(host, 260, 275);
+        await sleep(400);
+        await tap(host, 855, 450);
+    }
 })()
 
 
