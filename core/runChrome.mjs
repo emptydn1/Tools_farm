@@ -81,7 +81,8 @@ export const runChrome = async ({
         // chromePath: "C:\\GoogleChromePortable\\App\\Chrome-bin\\chrome.exe",
         // chromePath: "C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe",
         ignoreDefaultFlags: true,
-        userDataDir: "C:\\Users\\huy\\AppData\\Local\\Google\\Chrome\\User Data\\Profile 3",
+        // userDataDir: "C:\\Users\\huy\\AppData\\Local\\Google\\Chrome\\User Data\\Profile 3",
+        userDataDir,
         chromeFlags: [
             ...chromeFlags,
             ...(disableGpu ? disableGpuFlags : []),
