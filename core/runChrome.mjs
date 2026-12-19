@@ -23,8 +23,9 @@ const bypassMobile = path.join(__dirname, 'extensions', 'BypassTelegram');
 const telegramWeb = path.join(__dirname, 'extensions', 'new_telegram-web-app');
 
 const setupProxy = (proxy) => {
-    // const match = proxy?.match(/http:\/\/(?<username>[^:]+):(?<password>[^@]+)@(?<ip>[\d.]+):(?<port>\d+)/);
-    const match = proxy?.match(/http:\/\/(?:(?<username>[^:]+):(?<password>[^@]+)@)?(?<ip>[\d.]+):(?<port>\d+)/);
+    const match = proxy?.match(
+        /^(?<scheme>https?|socks5):\/\/(?<ip>[\d.]+):(?<port>\d+)@(?<username>[^:]+):(?<password>[^@]+)$/
+    );
     return match ? match.groups : {};
 };
 
@@ -91,7 +92,7 @@ export const runChrome = async ({
             ...(isMobile ? mobileFlags : []),
             ...(okx ? okxFlags : []),
         ],
-        logLevel: "verbose"
+        // logLevel: "verbose"
     });
     // handle authentication popup
     const main = await CDP({ port: chrome.port });
