@@ -804,6 +804,10 @@ async function runPort(indexPort, port, accounts, templatePath) {
                                 await tap(host, 100, 265);  // đi tới boss
                                 await sleep(500)
                                 await tap(host, 100, 265);
+                                await sleep(500)
+                                await tap(host, 100, 265);
+                                await sleep(500)
+                                await tap(host, 100, 265);
                                 await sleep(1000);
                             }
 

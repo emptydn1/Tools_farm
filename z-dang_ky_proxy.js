@@ -230,6 +230,81 @@ async function waitUntilAllMatch(hosts, templatePath) {
 }
 
 
+
+
+
+import { spawnSync } from 'child_process';
+
+const ADB = 'adb';                      // nếu adb không nằm trong PATH: 'C:\\...\\platform-tools\\adb.exe'
+const PKG = 'com.example.adbproxy';
+const DEFAULT_TYPE = 'socks5';          // loại khi chuỗi không có http:// hoặc socks5://
+const OPT = { encoding: 'utf8', windowsHide: true, timeout: 30000 };
+
+// Tách logic parse 1 dòng proxy ra riêng để dùng chung cho cả 2 hàm
+function parseProxyLine(raw) {
+    let s = raw.trim();
+    let type = DEFAULT_TYPE;
+    let ipport = '';
+    let userpass = '';
+
+    if (s === '' || s.toLowerCase() === 'null') {
+        return { type, ipport, userpass }; // coi như tắt proxy
+    }
+
+    const scheme = s.match(/^(\w+):\/\/(.*)$/);
+    if (scheme) {
+        type = scheme[1].toLowerCase().startsWith('socks') ? 'socks5' : 'http';
+        s = scheme[2].trim();
+    }
+
+    const a = s.match(/^(\d{1,3}(?:\.\d{1,3}){3}:\d{1,5})@([^:]+:.+)$/);   // ip:port@user:pass
+    const b = s.match(/^([^:]+:.+)@(\d{1,3}(?:\.\d{1,3}){3}:\d{1,5})$/);   // user:pass@ip:port
+
+    if (a) { ipport = a[1]; userpass = a[2]; }
+    else if (b) { ipport = b[2]; userpass = b[1]; }
+    else return null; // sai định dạng
+
+    return { type, ipport, userpass };
+}
+
+/**
+ * Chạy proxy trực tiếp từ 1 chuỗi (string), áp dụng cho tất cả các cổng (ports) truyền vào.
+ * @param {string} proxyString  vd: "socks5://23.26.71.145:5628@gxuxruss:6p28orm6po7i"
+ * @param {number[]} ports      danh sách cổng emulator, vd: [5555, 5557]
+ */
+export function runProxy(proxyString, ports) {
+    const parsed = parseProxyLine(proxyString);
+    if (parsed === null) {
+        throw new Error(`Chuỗi proxy sai định dạng: ${proxyString}`);
+    }
+    const { type, ipport, userpass } = parsed;
+
+    for (let i = 0; i < ports.length; i++) {
+        const serial = `127.0.0.1:${ports[i]}`;
+        const tag = `[${i + 1}] ${serial}`;
+
+        spawnSync(ADB, ['connect', serial], OPT);
+        let r;
+        if (ipport === '') {                  // null: tắt proxy nếu đang chạy
+            r = spawnSync(ADB, ['-s', serial, 'shell', 'am', 'force-stop', PKG], OPT);
+        } else {
+            spawnSync(ADB, ['-s', serial, 'shell', 'appops', 'set', PKG, 'ACTIVATE_VPN', 'allow'], OPT);
+            spawnSync(ADB, ['-s', serial, 'shell', 'am', 'force-stop', PKG], OPT);
+            const value = `${ipport}@${userpass}`.replace(/'/g, `'"'"'`);   // an toàn khi mật khẩu có dấu '
+            r = spawnSync(ADB, ['-s', serial, 'shell', `am start -n ${PKG}/.MainActivity --es type ${type} --es proxy '${value}'`], OPT);
+        }
+
+        const out = r.error ? r.error.message : `${r.stdout}${r.stderr}`.trim();
+        if (r.error || r.status !== 0 || /Error|Exception/.test(out)) {
+            console.log(`${tag}: lỗi - ${out.split('\n').pop() || 'không có phản hồi'}`);
+        } else if (ipport === '') {
+            console.log(`${tag}: không chạy proxy (chuỗi null/trống)`);
+        } else {
+            console.log(`${tag}: đã bật ${type} ${ipport}`);
+        }
+    }
+}
+
 (async () => {
     try {
         await connectAll();
@@ -237,7 +312,33 @@ async function waitUntilAllMatch(hosts, templatePath) {
         setupKeyboard();
 
         let pathMatch = "C:\\Users\\huy\\Desktop\\Tools_farm\\z-match-img\\z-tai_khoan\\dang_ky"
-        // console.log(accounts);
+
+        let proxies = [
+            "socks5://160.187.227.74:8673@bZ8tmpy3VwZ:7GzOru6R",
+            "socks5://160.187.2.198:4370@vNBuUKsb:dkYWcaBl7qkP",
+            "socks5://160.30.193.137:2412@9cQVyHKBg:DbQRUt51W",
+            "socks5://103.77.215.247:9670@9xCl9z7H:KVaxwuH8eS1k",
+            "socks5://103.77.215.54:3559@7z1MVYQjfOg:gxtceBKkVeG2",
+            "socks5://160.187.2.160:3695@kacFcdFGX:wCivr44bOiv",
+            "socks5://157.66.253.108:19812@cOHCHe:iZVBPG",
+            "socks5://160.22.173.0:10102@cOHCHe:iZVBPG",
+            "socks5://160.30.190.123:20624@cOHCHe:iZVBPG",
+            "socks5://203.175.96.158:23857@cOHCHe:iZVBPG",
+            "socks5://203.175.96.173:25164@cOHCHe:iZVBPG",
+            "socks5://45.38.107.97:6014@gxuxruss:6p28orm6po7i",
+            "socks5://38.154.185.97:6370@gxuxruss:6p28orm6po7i",
+            "socks5://198.46.161.42:5092@gxuxruss:6p28orm6po7i",
+            "socks5://64.137.10.153:5803@gxuxruss:6p28orm6po7i",
+            "socks5://104.164.49.38:7693@gxuxruss:6p28orm6po7i",
+            "socks5://23.26.71.145:5628@gxuxruss:6p28orm6po7i",
+            "socks5://104.239.107.47:5699@gxuxruss:6p28orm6po7i",
+            "socks5://23.229.19.94:8689@gxuxruss:6p28orm6po7i",
+            "socks5://2.57.20.2:6983@gxuxruss:6p28orm6po7i",
+            "socks5://198.154.89.151:6242@gxuxruss:6p28orm6po7i",
+        ]
+
+        // let countProxy = 0;
+        // runProxy(proxies[countProxy], [16448]);
 
 
         const hosts = ports.map(port => `127.0.0.1:${port}`);
