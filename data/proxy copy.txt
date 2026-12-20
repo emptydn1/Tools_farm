@@ -11,6 +11,9 @@ socks5://160.30.190.123:20624@cOHCHe:iZVBPG
 socks5://203.175.96.158:23857@cOHCHe:iZVBPG
 socks5://203.175.96.173:25164@cOHCHe:iZVBPG
 
+
+http://64.137.10.153:5803@gxuxruss:6p28orm6po7i
+
 socks5://45.38.107.97:6014@gxuxruss:6p28orm6po7i
 socks5://198.23.243.226:6361@gxuxruss:6p28orm6po7i
 socks5://38.154.185.97:6370@gxuxruss:6p28orm6po7i

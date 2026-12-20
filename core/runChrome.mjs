@@ -26,8 +26,23 @@ const setupProxy = (proxy) => {
     const match = proxy?.match(
         /^(?<scheme>https?|socks5):\/\/(?<ip>[\d.]+):(?<port>\d+)@(?<username>[^:]+):(?<password>[^@]+)$/
     );
-    return match ? match.groups : {};
+
+    if (!match) return {};
+
+    const { scheme, ip, port, username, password } = match.groups;
+
+    return {
+        scheme,
+        ip,
+        port,
+        username,
+        password,
+        // chuỗi proxy đã đổi thứ tự
+        formatted: `${scheme}://${username}:${password}@${ip}:${port}`,
+    };
 };
+
+
 
 export const runChrome = async ({
     userProfileIndex = 0,
@@ -44,10 +59,13 @@ export const runChrome = async ({
     test = false,
     okx = false,
 } = {}) => {
-    const userDataDir = path.join('C:', 'Users', 'huy', 'AppData', 'Local', 'Google', 'Chrome', 'User Data', `Profile ${userProfileIndex + 100}`);
+    // const userDataDir = path.join('C:', 'Users', 'huy', 'AppData', 'Local', 'Google', 'Chrome', 'User Data', `Profile ${userProfileIndex + 100}`);
+    const userDataDir = path.join('C:', 'Users', 'huy', 'Desktop', 'chromeold', `Profile ${userProfileIndex + 100}`);
     fs.ensureDirSync(userDataDir);
 
-    let { username, password, ip, port } = setupProxy(proxy);
+    let { username, password, ip, port, scheme, formatted } = setupProxy(proxy);
+    // console.log(username, password, ip, port, scheme, formatted, `${scheme}://${ip}:${port}`);
+
 
     let disableGpuFlags = [
         '--disable-3d-apis',
@@ -81,14 +99,14 @@ export const runChrome = async ({
     const chrome = await launch({
         // chromePath: "C:\\GoogleChromePortable\\App\\Chrome-bin\\chrome.exe",
         // chromePath: "C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe",
+        chromePath: "C:\\Users\\huy\\Desktop\\chromeold\\chrome version 138\\Program Files\\Google\\Chrome\\Application\\chrome.exe",
         ignoreDefaultFlags: true,
-        // userDataDir: "C:\\Users\\huy\\AppData\\Local\\Google\\Chrome\\User Data\\Profile 3",
         userDataDir,
         chromeFlags: [
             ...chromeFlags,
             ...(disableGpu ? disableGpuFlags : []),
             ...args,
-            ...(proxy ? [`--proxy-server=${ip}:${port}`] : []),
+            ...(proxy ? [`--proxy-server=${scheme}://${ip}:${port}`] : []),
             ...(isMobile ? mobileFlags : []),
             ...(okx ? okxFlags : []),
         ],
@@ -147,7 +165,7 @@ export const runChrome = async ({
                 await Network.continueInterceptedRequest({ interceptionId });
             }
         } catch (error) {
-            console.error("Error processing intercepted request:", error);
+            // console.error("Error processing intercepted request:", error);
         }
     });
 
