@@ -27,49 +27,28 @@ async function init() {
         const arr = input.split("-");
 
         if (arr.length !== 3) {
-            console.log("❌ Nhập sai! Ví dụ: 1+5-huy-1+15");
+            console.log("❌ Nhập sai! Ví dụ: 1-huy-1");
             continue;
         }
 
-        const accountRange = arr[0].split("+");
+        const account = arr[0];
         const name = arr[1];
-        const numberRange = arr[2].split("+");
+        const number = arr[2];
 
         if (
-            accountRange.length !== 2 ||
-            numberRange.length !== 2 ||
-            isNaN(accountRange[0]) ||
-            isNaN(accountRange[1]) ||
-            isNaN(numberRange[0]) ||
-            isNaN(numberRange[1]) ||
+            isNaN(account) ||
+            isNaN(number) ||
             !name
         ) {
-            console.log("❌ Nhập sai! Ví dụ: 1+5-huy-1+15");
+            console.log("❌ Nhập sai! Ví dụ: 1-huy-1");
             continue;
         }
 
-        const start = parseInt(accountRange[0]);
-        const end = parseInt(accountRange[1]);
+        const result = `${parseInt(account)}${name}${parseInt(number)}`;
 
-        const startNumber = parseInt(numberRange[0]);
-        const endNumber = parseInt(numberRange[1]);
-
-        const accounts = [];
-
-        for (let i = start; i <= end; i++) {
-            const temp = [];
-
-            for (let j = startNumber; j <= endNumber; j++) {
-                temp.push(`${i}${name}${j}`);
-            }
-
-            accounts.push(temp);
-        }
-
-        return accounts;
+        return result;
     }
 }
-
 
 function runAdb(args) {
     return new Promise((resolve, reject) => {
@@ -305,26 +284,42 @@ export function runProxy(proxyString, ports) {
     }
 }
 
+
+function runSequence(input, outerCount = 20, maxInner = 20) {
+    // Tách input "31-s0lam-1" thành số đầu, từ khóa, số bắt đầu bên trong
+    const [numStr, word, suffixStr] = input.split('-');
+    const startNum = parseInt(numStr, 10);
+    const startSuffix = parseInt(suffixStr, 10);
+
+    // Tính điểm dừng: chạy đúng "outerCount" vòng tính từ startNum
+    const endNum = startNum + outerCount - 1;
+
+    let arr = [];
+
+    for (let n = startNum; n <= endNum; n++) {
+        // Vòng đầu tiên thì bắt đầu từ startSuffix, các vòng sau bắt đầu từ 1
+        const from = (n === startNum) ? startSuffix : 1;
+
+        for (let i = from; i <= maxInner; i++) {
+            arr.push(`${n}${word}${i}`);
+        }
+    }
+
+    return arr;
+}
+
+
 (async () => {
     try {
         await connectAll();
-        const accounts = await init()
+        // const accounts = await init()
         setupKeyboard();
 
         let pathMatch = "C:\\Users\\huy\\Desktop\\Tools_farm\\z-match-img\\z-tai_khoan\\dang_ky"
 
         let proxies = [
-            "socks5://160.187.227.74:8673@bZ8tmpy3VwZ:7GzOru6R",
-            "socks5://160.187.2.198:4370@vNBuUKsb:dkYWcaBl7qkP",
-            "socks5://160.30.193.137:2412@9cQVyHKBg:DbQRUt51W",
-            "socks5://103.77.215.247:9670@9xCl9z7H:KVaxwuH8eS1k",
-            "socks5://103.77.215.54:3559@7z1MVYQjfOg:gxtceBKkVeG2",
-            "socks5://160.187.2.160:3695@kacFcdFGX:wCivr44bOiv",
-            "socks5://157.66.253.108:19812@cOHCHe:iZVBPG",
-            "socks5://160.22.173.0:10102@cOHCHe:iZVBPG",
-            "socks5://160.30.190.123:20624@cOHCHe:iZVBPG",
-            "socks5://203.175.96.158:23857@cOHCHe:iZVBPG",
-            "socks5://203.175.96.173:25164@cOHCHe:iZVBPG",
+
+
             "socks5://45.38.107.97:6014@gxuxruss:6p28orm6po7i",
             "socks5://38.154.185.97:6370@gxuxruss:6p28orm6po7i",
             "socks5://198.46.161.42:5092@gxuxruss:6p28orm6po7i",
@@ -335,13 +330,28 @@ export function runProxy(proxyString, ports) {
             "socks5://23.229.19.94:8689@gxuxruss:6p28orm6po7i",
             "socks5://2.57.20.2:6983@gxuxruss:6p28orm6po7i",
             "socks5://198.154.89.151:6242@gxuxruss:6p28orm6po7i",
+
+
+
+            "socks5://157.66.253.108:19812@cOHCHe:iZVBPG",
+            "socks5://160.22.173.0:10102@cOHCHe:iZVBPG",
+            "socks5://160.30.190.123:20624@cOHCHe:iZVBPG",
+            "socks5://203.175.96.158:23857@cOHCHe:iZVBPG",
+            "socks5://203.175.96.173:25164@cOHCHe:iZVBPG",
+
+            "socks5://160.187.227.74:8673@bZ8tmpy3VwZ:7GzOru6R",
+            "socks5://160.187.2.198:4370@vNBuUKsb:dkYWcaBl7qkP",
+            "socks5://160.30.193.137:2412@9cQVyHKBg:DbQRUt51W",
+            "socks5://103.77.215.247:9670@9xCl9z7H:KVaxwuH8eS1k",
+            "socks5://103.77.215.54:3559@7z1MVYQjfOg:gxtceBKkVeG2",
+            "socks5://160.187.2.160:3695@kacFcdFGX:wCivr44bOiv",
         ]
 
-        // let countProxy = 0;
-        // runProxy(proxies[countProxy], [16448]);
+        let accounts = runSequence('33-s0lam-1');
+        // hoang123@
 
-
-        const hosts = ports.map(port => `127.0.0.1:${port}`);
+        let host = `127.0.0.1:16448`
+        let countProxy = 0;
         let count = 0;
         while (!isKilled) {
             while (isPaused && !isKilled) {
@@ -350,26 +360,80 @@ export function runProxy(proxyString, ports) {
 
             if (isKilled) break;
 
-            await Promise.all(hosts.map(host => tap(host, 500, 105))); // click input
+            await tap(host, 500, 105); // click input
             await sleep(800)
-            await Promise.all(hosts.map((host, index) => input_text(host, accounts[count][index])));
+            await input_text(host, accounts[count]);
             count++
             await sleep(500)
-            await Promise.all(hosts.map(host => tap(host, 760, 215))); // click ở ngoài để tắt forrm thành công
+            await tap(host, 760, 215); // click ở ngoài để tắt forrm thành công
             await sleep(500)
-            await Promise.all(hosts.map(host => tap(host, 760, 215))); // click ở ngoài để tắt forrm thành công
+            await tap(host, 760, 215); // click ở ngoài để tắt forrm thành công
             await sleep(800)
-            await Promise.all(hosts.map(host => tap(host, 660, 460))); // đồng ý tạo
+            await tap(host, 660, 460); // đồng ý tạo
 
-            // B1
-            await waitUntilAllMatch(hosts, `${pathMatch}\\b1.png`);
-            await Promise.all(hosts.map(host => tap(host, 760, 215))); // click ở ngoài để tắt forrm thành công
-            await sleep(500)
-            await Promise.all(hosts.map(host => tap(host, 760, 215))); // click ở ngoài để tắt forrm thành công
-            await sleep(500)
-            await Promise.all(hosts.map(host => tap(host, 760, 215))); // click ở ngoài để tắt forrm thành công
-            await sleep(500)
-            console.log("done");
+            let check = false;
+            while (!check) {
+                const buffer = await runAdb(["-s", host, "exec-out", "screencap", "-p"]);
+                const pngBuffer1 = await sharp(buffer)
+                    .extract({ top: 213, left: 227, width: 500, height: 123 })
+                    .toBuffer();
+                const { matchedPoints: joinBST } = await findMatchingRegionsAndroids({
+                    buffer: pngBuffer1,
+                    templateImages: [`${pathMatch}\\b1.png`, `${pathMatch}\\full.png`],
+                    matchThreshold: 0.8,
+                });
+
+                if (joinBST.length > 0) {
+                    for (const { x, y, mathImagePath } of joinBST) {
+                        if (mathImagePath == `${pathMatch}\\b1.png`) {
+                            await tap(host, 760, 215); // click ở ngoài để tắt forrm thành công
+                            await sleep(500)
+                            await tap(host, 760, 215); // click ở ngoài để tắt forrm thành công
+                            await sleep(500)
+                            await tap(host, 760, 215); // click ở ngoài để tắt forrm thành công
+                            await sleep(500)
+                            console.log("done");
+                            check = true;
+                        } else if (mathImagePath == `${pathMatch}\\full.png`) {
+                            runProxy(proxies[countProxy], [16448]);
+                            countProxy++
+                            await sleep(5000)
+                            // await tap(host, 780, 60); // click xoa
+                            // await tap(host, 780, 60); // click xoa
+                            // await tap(host, 780, 60); // click xoa
+                            // await tap(host, 780, 60); // click xoa
+                            // await tap(host, 780, 60); // click xoa
+
+                            // await sleep(500)
+                            // await tap(host, 491, 370); // click nut đăng nhập
+                            // await sleep(800)
+                            // await tap(host, 394, 370); // click nút đăng ký
+                            // await sleep(800)
+                            // await tap(host, 426, 400); // chấp nhận điều khoản
+                            // await sleep(500)
+                            // await tap(host, 490, 170); // nhập pass1
+                            // await sleep(500)
+                            // await input_text(host, "hoang123@");
+                            // await sleep(500)
+                            // await tap(host, 490, 220); // nhập pass2
+                            // await sleep(500)
+                            // await input_text(host, "hoang123@");
+                            // await sleep(500)
+                            // await tap(host, 500, 105); // click input 1
+                            // await sleep(800)
+                            // await input_text(host, accounts[count - 1]);
+                            // await sleep(500)
+                            await tap(host, 760, 215); // click ở ngoài để tắt forrm thành công
+                            await tap(host, 760, 215); // click ở ngoài để tắt forrm thành công
+                            await tap(host, 760, 215); // click ở ngoài để tắt forrm thành công
+                            await sleep(800)
+                            await tap(host, 660, 460); // đồng ý tạo
+                            console.log("done proxy");
+                            check = true;
+                        }
+                    }
+                }
+            }
         }
 
         console.log("Tất cả đã dừng!");

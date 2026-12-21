@@ -99,7 +99,8 @@ export const runChrome = async ({
     const chrome = await launch({
         // chromePath: "C:\\GoogleChromePortable\\App\\Chrome-bin\\chrome.exe",
         // chromePath: "C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe",
-        chromePath: "C:\\Users\\huy\\Desktop\\chromeold\\chrome version 138\\Program Files\\Google\\Chrome\\Application\\chrome.exe",
+        // C:\Users\huy\Desktop\chrome-proxy\browser\chrome-138
+        chromePath: "C:\\Users\\huy\\Desktop\\chrome-proxy\\browser\\chrome-138\\chrome.exe",
         ignoreDefaultFlags: true,
         userDataDir,
         chromeFlags: [

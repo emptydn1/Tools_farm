@@ -225,7 +225,7 @@ async function swipe(host, x1, y1, x2, y2, duration = 300) {
     // // let buffer = fs.readFileSync('./z-match-img/z-cay-kim-phong/kim_phong/temp/1.png')
     // let buffer = fs.readFileSync(`./111222.png`)
     let host = "127.0.0.1:16448";
-    // const buffer = await runAdb(["-s", "127.0.0.1:16448", "exec-out", "screencap", "-p"]);
+    const buffer = await runAdb(["-s", "127.0.0.1:16448", "exec-out", "screencap", "-p"]);
     // // // const metadata = await sharp(buffer).metadata();
 
 
@@ -243,7 +243,7 @@ async function swipe(host, x1, y1, x2, y2, duration = 300) {
     // // fs.writeFileSync(`./zzzzzzzzzzzzzzzzzzzz6x/${i}.png`, buffer);
 
     // fs.writeFileSync(`./111111.png`, pngBuffer);
-    // fs.writeFileSync(`./111222.png`, buffer);
+    fs.writeFileSync(`./111222.png`, buffer);
 
 
 
@@ -290,29 +290,29 @@ async function swipe(host, x1, y1, x2, y2, duration = 300) {
 
 
 
-    const resourcePath = `C:\\Users\\huy\\Desktop\\Tools_farm\\z-match-img\\z-lam_bst`;
-    const camNangPath = `${resourcePath}\\cam-nang`;
+    // const resourcePath = `C:\\Users\\huy\\Desktop\\Tools_farm\\z-match-img\\z-lam_bst`;
+    // const camNangPath = `${resourcePath}\\cam-nang`;
 
-    const buffer = await runAdb(["-s", "127.0.0.1:16448", "exec-out", "screencap", "-p"]);
+    // const buffer = await runAdb(["-s", "127.0.0.1:16448", "exec-out", "screencap", "-p"]);
 
-    const pngBuffer1 = await sharp(buffer)
-        .extract({ top: 77, left: 78, width: 193, height: 46 })
-        .toBuffer();
-    fs.writeFileSync(`./111111.png`, pngBuffer1);
+    // const pngBuffer1 = await sharp(buffer)
+    //     .extract({ top: 77, left: 78, width: 193, height: 46 })
+    //     .toBuffer();
+    // fs.writeFileSync(`./111111.png`, pngBuffer1);
 
-    const { matchedPoints: camnang } = await findMatchingRegionsAndroids({
-        buffer: pngBuffer1,
-        templateImages: [`${camNangPath}\\b1_cam_nang.png`],
-        matchThreshold: 0.8,
-    });
+    // const { matchedPoints: camnang } = await findMatchingRegionsAndroids({
+    //     buffer: pngBuffer1,
+    //     templateImages: [`${camNangPath}\\b1_cam_nang.png`],
+    //     matchThreshold: 0.8,
+    // });
 
-    if (camnang.length > 0) {
-        console.log("xxx");
+    // if (camnang.length > 0) {
+    //     console.log("xxx");
 
-        await tap(host, 260, 275);
-        await sleep(400);
-        await tap(host, 855, 450);
-    }
+    //     await tap(host, 260, 275);
+    //     await sleep(400);
+    //     await tap(host, 855, 450);
+    // }
 })()
 
 

@@ -665,13 +665,13 @@ const arg = process.argv[2];
 
                 // // mua ngựa
                 // await Promise.all(hosts.map(host => themAutoSkill(host)));
-                // await sleep(1000)
+                await sleep(1000)
                 await Promise.all(hosts.map(host => mangNgua(host)));
                 // console.log("nhận máu để đi tiếp");
-                // await waitForInput();   // nhận phúc lợi
+                await waitForInput();   // nhận phúc lợi
 
 
-                await sleep(2500)
+                // await sleep(2500)
 
                 // await waitForInput()
 
