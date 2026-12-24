@@ -670,7 +670,7 @@ const arg = process.argv[2];
                 // console.log("nhận máu để đi tiếp");
 
 
-                // await sleep(2500)
+                await sleep(2500)
 
                 // await waitForInput()
 
