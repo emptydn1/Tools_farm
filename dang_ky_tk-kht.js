@@ -62,6 +62,35 @@ const MainBrowser = async ({ userProfileIndex, proxy, positionX, positionY, inde
             return processedBuffer;
         }
 
+        // const data = {
+        //     "v-0-0-0-0-1": "abc",
+        //     "v-0-0-0-0-2": "Hoang123@",
+        //     "v-0-0-0-0-3": "Hoang123@",
+        //     "v-0-0-0-0-4": "0907876678",
+        //     "v-0-0-0-0-5": "emgialsdsd@gmail.com",
+        // };
+
+        // const setter = Object.getOwnPropertyDescriptor(
+        //     HTMLInputElement.prototype,
+        //     "value"
+        // ).set;
+
+        // Object.entries(data).forEach(([id, value]) => {
+        //     const input = document.getElementById(id);
+        //     if (!input) {
+        //         console.warn("Không tìm thấy:", id);
+        //         return;
+        //     }
+
+        //     input.focus();
+        //     setter.call(input, value);
+        //     input.dispatchEvent(new Event("input", { bubbles: true }));
+        //     input.dispatchEvent(new Event("change", { bubbles: true }));
+        //     input.blur();
+        // });
+
+
+
         for (let i = 1; i <= 20; i++) {
             for (let j = 1; j <= 20; j++) {
                 await cursorActionClient.moveToSelector({ selector: "#v-0-0-0-0-1" });

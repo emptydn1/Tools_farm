@@ -216,6 +216,7 @@ let tangSucManhSinhKhi = async (host) => {
     await sleep(800);
     // await input_text(host, "130");
     await input_text(host, "80");
+    await sleep(800);
 
     // sinh khí
     await tap(host, 680, 223);

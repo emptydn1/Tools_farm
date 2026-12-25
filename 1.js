@@ -162,6 +162,10 @@ async function swipe(host, x1, y1, x2, y2, duration = 300) {
     await runAdb(["-s", host, "shell", "input", "swipe", String(x1), String(y1), String(x2), String(y2), String(duration)]);
     await sleep(200)
 }
+
+async function input_text(host, text) {
+    await runAdb(["-s", host, "shell", "input", "text", text]);
+}
 (async () => {
     // const worker_get_number = await Tesseract.createWorker("eng");
     // await worker_get_number.setParameters({ tessedit_char_whitelist: "0123456789(),./", });
@@ -225,8 +229,34 @@ async function swipe(host, x1, y1, x2, y2, duration = 300) {
     // // let buffer = fs.readFileSync('./z-match-img/z-cay-kim-phong/kim_phong/temp/1.png')
     // let buffer = fs.readFileSync(`./111222.png`)
     let host = "127.0.0.1:16448";
-    const buffer = await runAdb(["-s", "127.0.0.1:16448", "exec-out", "screencap", "-p"]);
+    // const buffer = await runAdb(["-s", "127.0.0.1:16448", "exec-out", "screencap", "-p"]);
     // // // const metadata = await sharp(buffer).metadata();
+
+
+
+    await tap(host, 60, 60);
+    await sleep(1500);
+    await tap(host, 455, 440);
+    await sleep(800);
+
+    // sức mạnh
+    await tap(host, 680, 195);
+    await sleep(800);
+    // await input_text(host, "130");
+    await input_text(host, "80");
+    await sleep(800);
+
+    // sinh khí
+    await tap(host, 680, 223);
+    await sleep(800);
+    await input_text(host, "9999");
+
+    await sleep(800);
+    await tap(host, 710, 420);
+    await sleep(800);
+    await tap(host, 870, 95);
+
+
 
 
 
@@ -244,7 +274,7 @@ async function swipe(host, x1, y1, x2, y2, duration = 300) {
 
     // fs.writeFileSync(`./111111.png`, pngBuffer);
     fs.writeFileSync(`./111222.png`, buffer);
-
+    // 
 
 
 
