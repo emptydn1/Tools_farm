@@ -238,6 +238,32 @@ const actionsNhanVat = {
 
 const arg = process.argv[2];
 
+
+let tangSucManhSinhKhi = async (host) => {
+    await tap(host, 60, 60);
+    await sleep(1500);
+    await tap(host, 455, 440);
+    await sleep(800);
+
+    // sức mạnh
+    await tap(host, 680, 195);
+    await sleep(800);
+    // await input_text(host, "130");
+    await input_text(host, "80");
+    await sleep(800);
+
+    // sinh khí
+    await tap(host, 680, 223);
+    await sleep(800);
+    await input_text(host, "9999");
+
+    await sleep(800);
+    await tap(host, 710, 420);
+    await sleep(800);
+    await tap(host, 870, 95);
+}
+
+
 (async () => {
     try {
         // setupKeyboard();
@@ -347,10 +373,19 @@ const arg = process.argv[2];
                 hosts.forEach((_, idx) => countLogin[idx]++);
 
 
+
+
+                // Bước 3: chờ vào game - đồng bộ tất cả host
+                await Promise.all(hosts.map(host => waitUntilMatch({
+                    deviceId: host,
+                    region: { left: 150, top: 50, width: 180, height: 50 },
+                    templateImages: [`${checkGameStartPath}\\luyen-cong.png`],
+                    matchThreshold: 0.8,
+                })));
+                await sleep(1000)
+                await Promise.all(hosts.map(host => tangSucManhSinhKhi(host)));
+
                 await waitForInput()
-
-
-
 
                 await Promise.all(hosts.map(host => trangBiKimPhong(host)));
 
