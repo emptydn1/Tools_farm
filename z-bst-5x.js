@@ -491,6 +491,8 @@ async function runPort(indexPort, port, accounts, templatePath) {
             await sleep(500);
             await tap(host, 212, 185)  // nhấn pk
 
+
+
             let isCheckingInterval = false;
             let timeIntervalKillTHDNB = setInterval(async () => {
                 if (isCheckingInterval) return; // lượt trước chưa xong thì bỏ qua
@@ -513,7 +515,10 @@ async function runPort(indexPort, port, accounts, templatePath) {
                 }
 
                 isChecking = false;
-            }, 5000);
+            }, 8000);
+
+
+
 
             let takeTask = false
             while (!takeTask) {

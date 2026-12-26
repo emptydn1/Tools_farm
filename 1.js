@@ -254,13 +254,8 @@ async function input_text(host, text) {
 
 
 
-    const basePath = `C:\\Users\\huy\\Desktop\\Tools_farm\\z-match-img\\z-lam_bst\\5x`;
     const resourcePath = `C:\\Users\\huy\\Desktop\\Tools_farm\\z-match-img\\z-lam_bst`;
 
-    const posBST = data.map(item => `${basePath}\\todoi\\posBst\\${item.pos}.png`);
-    const todoiList = data.map(item => `${basePath}\\todoi\\team\\${item.pos}.png`);
-
-    const camNangPath = `${resourcePath}\\cam-nang`;
     const checkGameStartPath = `${resourcePath}\\check-vao-game`;
     const pngBuffer = await sharp(buffer)
         .extract({ top: 143, left: 440, width: 71, height: 75 })
