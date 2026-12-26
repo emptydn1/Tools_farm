@@ -668,12 +668,8 @@ const arg = process.argv[2];
                 // await Promise.all(hosts.map(host => themAutoSkill(host)));
                 await sleep(1000)
                 await Promise.all(hosts.map(host => mangNgua(host)));
-                // console.log("nhận máu để đi tiếp");
-
 
                 await sleep(2500)
-
-                // await waitForInput()
 
                 await Promise.all(hosts.map(host => tap(host, 855, 60))); // click bản đồ
                 await sleep(1500);
