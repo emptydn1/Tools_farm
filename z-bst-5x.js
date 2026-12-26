@@ -504,8 +504,6 @@ async function runPort(indexPort, port, accounts, templatePath) {
                 isCheckingInterval = false;
             }, 8000);
 
-            await sleep(8000);
-
 
             // bật pk
             // đã login xong
@@ -515,6 +513,7 @@ async function runPort(indexPort, port, accounts, templatePath) {
                 templateImages: [`${checkGameStartPath}\\luyen-cong.png`],
                 matchThreshold: 0.8,
             });
+            await sleep(8000);
             await sleep(500);
             await tap(host, 212, 185)  // nhấn pk
 
