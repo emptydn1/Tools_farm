@@ -491,6 +491,25 @@ async function runPort(indexPort, port, accounts, templatePath) {
             await sleep(500);
             await tap(host, 212, 185)  // nhấn pk
 
+            const checkJoinBST = async () => {
+                const buffer = await runAdb(["-s", host, "exec-out", "screencap", "-p"]);
+                const pngBuffer = await sharp(buffer)
+                    .extract({ top: 143, left: 440, width: 71, height: 75 })
+                    .toBuffer();
+                const { matchedPoints: joinBST } = await findMatchingRegionsAndroids({
+                    buffer: pngBuffer,
+                    templateImages: [`${checkGameStartPath}\\THDNB.png`],
+                    matchThreshold: 0.8,
+                });
+
+                if (joinBST.length > 0) {
+                    await tap(host, 768, 130);
+                    return;
+                }
+                setTimeout(checkJoinBST, 5000);
+            };
+            checkJoinBST();
+
 
             let takeTask = false
             while (!takeTask) {
