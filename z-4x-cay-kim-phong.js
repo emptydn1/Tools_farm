@@ -511,6 +511,8 @@ const arg = process.argv[2];
                     matchThreshold: 0.8,
                 })));
 
+                await waitForInput();   // nhận phúc lợi
+
                 // nhiệm vụ vào phái
                 await Promise.all(hosts.map(host => nvSuphu(host)));
                 await Promise.all(hosts.map(host => loopClick(host, {
