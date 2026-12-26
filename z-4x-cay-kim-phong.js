@@ -669,6 +669,7 @@ const arg = process.argv[2];
                 await sleep(1000)
                 await Promise.all(hosts.map(host => mangNgua(host)));
 
+                // await waitForInput();   // nhận phúc lợi
                 await sleep(2500)
 
                 await Promise.all(hosts.map(host => tap(host, 855, 60))); // click bản đồ
@@ -691,7 +692,6 @@ const arg = process.argv[2];
                     templateImages: [`${checkGameStartPath}\\luyen-cong.png`],
                     matchThreshold: 0.8,
                 })));
-                await waitForInput();   // nhận phúc lợi
 
                 await Promise.all(hosts.map(host => logout(host)));
             }
