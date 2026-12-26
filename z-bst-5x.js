@@ -491,7 +491,11 @@ async function runPort(indexPort, port, accounts, templatePath) {
             await sleep(500);
             await tap(host, 212, 185)  // nhấn pk
 
-            const checkJoinBST = async () => {
+            let isCheckingInterval = false;
+            let timeIntervalKillTHDNB = setInterval(async () => {
+                if (isCheckingInterval) return; // lượt trước chưa xong thì bỏ qua
+                isCheckingInterval = true;
+
                 const buffer = await runAdb(["-s", host, "exec-out", "screencap", "-p"]);
                 const pngBuffer = await sharp(buffer)
                     .extract({ top: 143, left: 440, width: 71, height: 75 })
@@ -504,12 +508,11 @@ async function runPort(indexPort, port, accounts, templatePath) {
 
                 if (joinBST.length > 0) {
                     await tap(host, 768, 130);
-                    return;
+                    clearInterval(timeIntervalKillTHDNB);
                 }
-                setTimeout(checkJoinBST, 5000);
-            };
-            checkJoinBST();
 
+                isChecking = false;
+            }, 5000);
 
             let takeTask = false
             while (!takeTask) {
@@ -634,6 +637,7 @@ async function runPort(indexPort, port, accounts, templatePath) {
                     });
 
                     if (matchedPoints.length > 0) {
+                        clearInterval(timeIntervalKillTHDNB);
                         await logout(host)
                         break outerLoop;
                     }
