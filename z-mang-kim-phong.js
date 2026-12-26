@@ -377,6 +377,7 @@ let tangSucManhSinhKhi = async (host) => {
                 await waitForInput()
                 await Promise.all(hosts.map(host => tangSucManhSinhKhi(host)));
                 await sleep(1000)
+
                 await Promise.all(hosts.map(host => trangBiKimPhong(host)));
 
                 await Promise.all(hosts.map(host => waitUntilMatch({
