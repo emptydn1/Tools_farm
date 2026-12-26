@@ -1,6 +1,6 @@
-socks5://160.187.2.160:3695@kacFcdFGX:wCivr44bOiv
+socks5://103.77.172.100:6165@kacFcdFGX:wCivr44bOiv
 socks5://103.77.241.198:1793@7z1MVYQjfOg:gxtceBKkVeG2
-socks5://103.77.215.247:9670@9xCl9z7H:KVaxwuH8eS1k
-socks5://160.30.193.137:2412@9cQVyHKBg:DbQRUt51W
-socks5://160.187.2.198:4370@vNBuUKsb:dkYWcaBl7qkP
-socks5://160.187.227.74:8673@bZ8tmpy3VwZ:7GzOru6R
+socks5://157.10.42.134:9320@9xCl9z7H:KVaxwuH8eS1k
+socks5://160.191.54.131:6158@9cQVyHKBg:DbQRUt51W
+socks5://160.191.54.140:9512@vNBuUKsb:dkYWcaBl7qkP
+socks5://160.30.157.107:2715@bZ8tmpy3VwZ:7GzOru6R
