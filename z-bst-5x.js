@@ -684,6 +684,7 @@ async function runPort(indexPort, port, accounts, templatePath) {
                                         await sleep(800);
                                         await tap(host, 800, 250)
                                         await tap(host, 800, 250)
+                                        await tap(host, 800, 250)
                                     } else {
                                         await tap(host, 946, 337)
                                     }
