@@ -654,7 +654,7 @@ async function runPort(indexPort, port, accounts, templatePath) {
                         while (checkLogOut) {
                             const buffer = await runAdb(["-s", host, "exec-out", "screencap", "-p"]);
                             const bufferBanhRang = await sharp(buffer)
-                                .extract({ top: 307, left: 878, width: 71, height: 68 })
+                                .extract({ top: 324, left: 726, width: 39, height: 40 })
                                 .toBuffer();
                             const { matchedPoints: banhRang } = await findMatchingRegionsAndroids({
                                 buffer: bufferBanhRang,
