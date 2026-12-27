@@ -497,14 +497,12 @@ async function runPort(indexPort, port, accounts, templatePath) {
 
                 if (joinBST.length > 0) {
                     await tap(host, 768, 130);
-                    await tap(host, 768, 130);
-                    await tap(host, 768, 130);
                     // tao có thêm 1 hàm như này ở chỗ kiểm tra bst đã xong 4nv chưa, xong rồi thì out
                     // clearInterval(timeIntervalKillTHDNB);
                 }
 
                 isCheckingInterval = false;
-            }, 6000);
+            }, 8000);
 
 
             // bật pk
