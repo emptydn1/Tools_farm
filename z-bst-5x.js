@@ -499,9 +499,8 @@ async function runPort(indexPort, port, accounts, templatePath) {
                     await tap(host, 768, 130);
                     await tap(host, 768, 130);
                     await tap(host, 768, 130);
-                    await tap(host, 768, 130);
                     // tao có thêm 1 hàm như này ở chỗ kiểm tra bst đã xong 4nv chưa, xong rồi thì out
-                    clearInterval(timeIntervalKillTHDNB);
+                    // clearInterval(timeIntervalKillTHDNB);
                 }
 
                 isCheckingInterval = false;
