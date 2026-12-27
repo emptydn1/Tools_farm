@@ -250,26 +250,13 @@ async function input_text(host, text) {
     // fs.writeFileSync(`./111222.png`, buffer);
 
 
+    // dang nhap
+    // top: 323, left: 423, width: 106, height: 70
+
+    //thiet lap
+    // top: 408, left: 121, width: 66, height: 57
 
 
-
-
-    const resourcePath = `C:\\Users\\huy\\Desktop\\Tools_farm\\z-match-img\\z-lam_bst`;
-
-    const checkGameStartPath = `${resourcePath}\\check-vao-game`;
-    const pngBuffer = await sharp(buffer)
-        .extract({ top: 143, left: 440, width: 71, height: 75 })
-        .toBuffer();
-    const { matchedPoints: joinBST } = await findMatchingRegionsAndroids({
-        buffer: pngBuffer,
-        templateImages: [`${checkGameStartPath}\\THDNB.png`],
-        matchThreshold: 0.8,
-    });
-
-    if (joinBST.length > 0) {
-        await tap(host, 768, 130);
-        return;
-    }
 
 
 

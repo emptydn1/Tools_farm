@@ -502,7 +502,7 @@ async function runPort(indexPort, port, accounts, templatePath) {
                 }
 
                 isCheckingInterval = false;
-            }, 5000);
+            }, 6000);
 
 
             // bật pk
@@ -641,7 +641,59 @@ async function runPort(indexPort, port, accounts, templatePath) {
 
                     if (matchedPoints.length > 0) {
                         clearInterval(timeIntervalKillTHDNB);
-                        await logout(host)
+                        // await logout(host)
+
+                        const tempSource = `C:\\Users\\huy\\Desktop\\Tools_farm\\z-match-img\\z-lam_bst`;
+                        let checkLogOutPath = `${tempSource}\\log-out`
+                        await tap(host, 30, 385);   // click ra ngoai goc 8h
+                        await tap(host, 30, 385);   // click ra ngoai goc 8h
+                        await tap(host, 30, 385);   // click ra ngoai goc 8h
+                        await tap(host, 30, 385);   // click ra ngoai goc 8h
+
+                        let checkLogOut = true;
+                        while (checkLogOut) {
+                            const buffer = await runAdb(["-s", host, "exec-out", "screencap", "-p"]);
+                            const bufferBanhRang = await sharp(buffer)
+                                .extract({ top: 307, left: 878, width: 71, height: 68 })
+                                .toBuffer();
+                            const { matchedPoints: banhRang } = await findMatchingRegionsAndroids({
+                                buffer: bufferBanhRang,
+                                templateImages: [`${checkLogOutPath}\\banh_rang.png`],
+                                matchThreshold: 0.8,
+                            });
+
+                            if (banhRang.length > 0) {
+                                checkLogOut = false;
+
+                                let checkSetting = true;
+                                while (checkSetting) {
+                                    const buffer = await runAdb(["-s", host, "exec-out", "screencap", "-p"]);
+                                    const bufferSetting = await sharp(buffer)
+                                        .extract({ top: 406, left: 120, width: 65, height: 59 })
+                                        .toBuffer();
+                                    const { matchedPoints: setting } = await findMatchingRegionsAndroids({
+                                        buffer: bufferSetting,
+                                        templateImages: [`${checkLogOutPath}\\setting.png`],
+                                        matchThreshold: 0.8,
+                                    });
+                                    if (setting.length > 0) {
+                                        checkSetting = false;
+                                        await tap(host, 153, 115)
+                                        await tap(host, 153, 115)
+                                        await tap(host, 153, 115)
+                                        await sleep(500);
+                                        await tap(host, 800, 250)
+                                    } else {
+                                        await tap(host, 946, 337)
+                                    }
+                                    await sleep(1000)
+                                }
+                            } else {
+                                await tap(host, 946, 257)
+                            }
+                            await sleep(1000)
+                        }
+
                         break outerLoop;
                     }
 
