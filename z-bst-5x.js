@@ -502,7 +502,7 @@ async function runPort(indexPort, port, accounts, templatePath) {
                 }
 
                 isCheckingInterval = false;
-            }, 8000);
+            }, 5000);
 
 
             // bật pk
