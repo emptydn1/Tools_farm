@@ -1,4 +1,4 @@
-socks5://103.77.172.100:6165@kacFcdFGX:wCivr44bOiv
+socks5://157.10.44.185:4990@kacFcdFGX:wCivr44bOiv
 socks5://103.77.241.198:1793@7z1MVYQjfOg:gxtceBKkVeG2
 socks5://157.10.42.134:9320@9xCl9z7H:KVaxwuH8eS1k
 socks5://160.191.54.131:6158@9cQVyHKBg:DbQRUt51W
