@@ -295,6 +295,7 @@ async function waitUntilMatch({ deviceId, region, templateImages, matchThreshold
     }
 }
 
+
 async function runToDoiUntilCheck({ host, TARGET_IMAGE, todoiList, checkGameStartPath }) {
     let done = false; // true nếu check_to_doi thành công (match b4)
 
@@ -411,8 +412,6 @@ async function runToDoiUntilCheck({ host, TARGET_IMAGE, todoiList, checkGameStar
 
 
 
-
-
 const actionsNhanVat = {
     1: (host) => tap(host, 75, 130),
     2: (host) => tap(host, 75, 230),
@@ -495,6 +494,31 @@ async function runPort(indexPort, port, accounts, templatePath) {
             countLogin++
 
 
+            let isCheckingInterval = false;
+            let timeIntervalKillTHDNB = setInterval(async () => {
+                if (isCheckingInterval) return; // lượt trước chưa xong thì bỏ qua
+                isCheckingInterval = true;
+
+                const buffer = await runAdb(["-s", host, "exec-out", "screencap", "-p"]);
+                const pngBuffer = await sharp(buffer)
+                    .extract({ top: 143, left: 440, width: 71, height: 75 })
+                    .toBuffer();
+                const { matchedPoints: joinBST } = await findMatchingRegionsAndroids({
+                    buffer: pngBuffer,
+                    templateImages: [`${checkGameStartPath}\\THDNB.png`],
+                    matchThreshold: 0.8,
+                });
+
+                if (joinBST.length > 0) {
+                    await tap(host, 768, 130);
+                    // tao có thêm 1 hàm như này ở chỗ kiểm tra bst đã xong 4nv chưa, xong rồi thì out
+                    // clearInterval(timeIntervalKillTHDNB);
+                }
+
+                isCheckingInterval = false;
+            }, 8000);
+
+
             // bật pk
             // đã login xong
             await waitUntilMatch({
@@ -503,9 +527,9 @@ async function runPort(indexPort, port, accounts, templatePath) {
                 templateImages: [`${checkGameStartPath}\\luyen-cong.png`],
                 matchThreshold: 0.8,
             });
+            await sleep(8000);
             await sleep(500);
             await tap(host, 212, 185)  // nhấn pk
-
 
             let takeTask = false
             while (!takeTask) {
@@ -630,7 +654,62 @@ async function runPort(indexPort, port, accounts, templatePath) {
                     });
 
                     if (matchedPoints.length > 0) {
-                        await logout(host)
+                        clearInterval(timeIntervalKillTHDNB);
+                        // await logout(host)
+
+                        const tempSource = `C:\\Users\\huy\\Desktop\\Tools_farm\\z-match-img\\z-lam_bst`;
+                        let checkLogOutPath = `${tempSource}\\log-out`
+                        await tap(host, 30, 385);   // click ra ngoai goc 8h
+                        await tap(host, 30, 385);   // click ra ngoai goc 8h
+                        await tap(host, 30, 385);   // click ra ngoai goc 8h
+                        await tap(host, 30, 385);   // click ra ngoai goc 8h
+
+                        let checkLogOut = true;
+                        while (checkLogOut) {
+                            const buffer = await runAdb(["-s", host, "exec-out", "screencap", "-p"]);
+                            const bufferBanhRang = await sharp(buffer)
+                                .extract({ top: 324, left: 726, width: 39, height: 40 })
+                                .toBuffer();
+                            const { matchedPoints: banhRang } = await findMatchingRegionsAndroids({
+                                buffer: bufferBanhRang,
+                                templateImages: [`${checkLogOutPath}\\banh_rang.png`],
+                                matchThreshold: 0.8,
+                            });
+
+                            if (banhRang.length > 0) {
+                                checkLogOut = false;
+
+                                let checkSetting = true;
+                                while (checkSetting) {
+                                    const buffer = await runAdb(["-s", host, "exec-out", "screencap", "-p"]);
+                                    const bufferSetting = await sharp(buffer)
+                                        .extract({ top: 406, left: 120, width: 65, height: 59 })
+                                        .toBuffer();
+                                    const { matchedPoints: setting } = await findMatchingRegionsAndroids({
+                                        buffer: bufferSetting,
+                                        templateImages: [`${checkLogOutPath}\\setting.png`],
+                                        matchThreshold: 0.8,
+                                    });
+                                    if (setting.length > 0) {
+                                        checkSetting = false;
+                                        await tap(host, 153, 115)
+                                        await tap(host, 153, 115)
+                                        await tap(host, 153, 115)
+                                        await sleep(800);
+                                        await tap(host, 800, 250)
+                                        await tap(host, 800, 250)
+                                        await tap(host, 800, 250)
+                                    } else {
+                                        await tap(host, 946, 337)
+                                    }
+                                    await sleep(1000)
+                                }
+                            } else {
+                                await tap(host, 946, 257)
+                            }
+                            await sleep(1000)
+                        }
+
                         break outerLoop;
                     }
 
@@ -743,6 +822,10 @@ async function runPort(indexPort, port, accounts, templatePath) {
                             await tap(host, 730, 460); // khiêu chiến bst
                             await tap(host, 730, 460); // khiêu chiến bst
                             await tap(host, 730, 460); // khiêu chiến bst
+                            await tap(host, 730, 460); // khiêu chiến bst
+                            await sleep(1000);
+                            await tap(host, 730, 460); // khiêu chiến bst
+
 
                             // bước 1 cuộn xuống
                             // chờ login hoặc đã lên trên map đánh bst
@@ -802,25 +885,29 @@ async function runPort(indexPort, port, accounts, templatePath) {
 
                             await loopScrollBst(host)
 
-                            if (["45 25", "66 20", "11 31"].includes(found.pos)) {
-                                await sleep(1000)
-                                // phù đến thiên tầm tháp 1
-                                await tap(host, 801, 300); // nhấn phù
-                                await sleep(500);
-                                await tap(host, 310, 380);
-                                await sleep(500);
-                                await swipe(host, 310, 420, 310, 380, 2000);
-                                await sleep(500);
-                                await tap(host, 310, 420);
-                                await sleep(500);
-                                await tap(host, 310, 285);
-                                await sleep(3000);
+                            // if (["45 25", "66 20", "11 31"].includes(found.pos)) {
+                            //     await sleep(1000)
+                            //     // phù đến thiên tầm tháp 1
+                            //     await tap(host, 801, 300); // nhấn phù
+                            //     await sleep(800);
+                            //     await tap(host, 310, 380);
+                            //     await sleep(800);
+                            //     await swipe(host, 310, 420, 310, 380, 2000);
+                            //     await sleep(800);
+                            //     await tap(host, 310, 420);
+                            //     await sleep(800);
+                            //     await tap(host, 310, 285);
+                            //     await sleep(3000);
 
-                                await tap(host, 100, 265);  // đi tới boss
-                                await sleep(500)
-                                await tap(host, 100, 265);
-                                await sleep(1000);
-                            }
+                            //     await tap(host, 100, 265);  // đi tới boss
+                            //     await sleep(500)
+                            //     await tap(host, 100, 265);
+                            //     await sleep(500)
+                            //     await tap(host, 100, 265);
+                            //     await sleep(500)
+                            //     await tap(host, 100, 265);
+                            //     await sleep(1000);
+                            // }
 
                             // Bước 2: vào tổ đội -> check cho tới khi thành công lần đầu
                             let TARGET_IMAGE = `${basePath}\\todoi\\team\\${found.pos}.png`;

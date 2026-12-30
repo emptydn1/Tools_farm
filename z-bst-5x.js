@@ -145,6 +145,7 @@ const ports = [
 
 let isPaused = false; // o = dừng, i = tiếp tục
 let isKilled = false; // k = kill all
+let chayAutoToDoi = false;
 
 function setupKeyboard() {
     readline.emitKeypressEvents(process.stdin);
@@ -159,9 +160,12 @@ function setupKeyboard() {
         //     console.log('\n[CONTROL] ⏸ Tạm dừng');
         // } else
         if (key.name === 'k') {
-            isKilled = true;
-            isPaused = false; // bỏ pause để các vòng while thoát được
-            console.log('\n[CONTROL] ✖ Kill all - đang dừng...');
+            chayAutoToDoi = !chayAutoToDoi;
+            console.log(chayAutoToDoi ? "BẬT auto pt" : "TẮT auto pt");
+
+            // isKilled = true;
+            // isPaused = false; // bỏ pause để các vòng while thoát được
+            // console.log('\n[CONTROL] ✖ Kill all - đang dừng...');
         }
         if (key.ctrl && key.name === "c") {
             process.exit();
@@ -296,6 +300,7 @@ async function waitUntilMatch({ deviceId, region, templateImages, matchThreshold
 }
 
 
+
 async function runToDoiUntilCheck({ host, TARGET_IMAGE, todoiList, checkGameStartPath }) {
     let done = false; // true nếu check_to_doi thành công (match b4)
 
@@ -334,6 +339,7 @@ async function runToDoiUntilCheck({ host, TARGET_IMAGE, todoiList, checkGameStar
         }
 
         if (target) {
+            // console.log(target.x + 540 + 220, target.y + 85);
             await tap(host, target.x + 540 + 220, target.y + 85);
             await sleep(500)
             await tap(host, 30, 385);   // click ra ngoai goc 8h
@@ -363,6 +369,7 @@ async function runToDoiUntilCheck({ host, TARGET_IMAGE, todoiList, checkGameStar
         //     }
         // }
 
+
         await sleep(1000);
         await tap(host, 175, 185); // to doi
         await sleep(1000);
@@ -381,31 +388,38 @@ async function runToDoiUntilCheck({ host, TARGET_IMAGE, todoiList, checkGameStar
             await tap(host, 60, 190);   // tab nv
             done = true; // check_to_doi thành công
         } else {
-            await tap(host, 30, 385);   // click ra ngoai goc 8h
-            await tap(host, 30, 385);   // click ra ngoai goc 8h
-            // await tap(host, 325, 90);   // click tat popup
+            if (chayAutoToDoi) {
+                await tap(host, 30, 385);   // click ra ngoai goc 8h
+                await tap(host, 30, 385);   // click ra ngoai goc 8h
+                // await tap(host, 325, 90);   // click tat popup
 
-            await sleep(500);
-            await tap(host, 60, 190);   // tab nv
-            await sleep(1000);
-
-            const checkHienThiBanNhiemVuTab = await captureAndMatch({
-                deviceId: host,
-                region: { top: 42, left: 409, width: 137, height: 57 },
-                templateImages: [`${checkGameStartPath}\\tab-nhiem-vu-canh-to-doi.png`],
-                matchThreshold: 0.8,
-            });
-            if (checkHienThiBanNhiemVuTab.length > 0) {
-                await tap(host, 855, 60);   // mở/đóng bản đồ
                 await sleep(500);
-            }
+                await tap(host, 60, 190);   // tab nv
+                await sleep(1000);
 
-            await tap(host, 100, 265);
-            await tap(host, 100, 265);
+                const checkHienThiBanNhiemVuTab = await captureAndMatch({
+                    deviceId: host,
+                    region: { top: 42, left: 409, width: 137, height: 57 },
+                    templateImages: [`${checkGameStartPath}\\tab-nhiem-vu-canh-to-doi.png`],
+                    matchThreshold: 0.8,
+                });
+                if (checkHienThiBanNhiemVuTab.length > 0) {
+                    await tap(host, 855, 60);   // mở/đóng bản đồ
+                    await sleep(500);
+                }
+
+                await tap(host, 100, 265);
+                await tap(host, 100, 265);
+            } else {
+                await tap(host, 30, 385);   // click ra ngoai goc 8h
+                await tap(host, 30, 385);   // click ra ngoai goc 8h
+            }
         }
     }
     return done;
 }
+
+
 
 
 
@@ -996,73 +1010,75 @@ async function runPort(indexPort, port, accounts, templatePath) {
 
                                     break;
                                 } else {
-                                    // check to doi lai
-                                    await tap(host, 175, 185); // to doi
-                                    await sleep(500);
-                                    await tap(host, 175, 185); // to doi
-                                    await sleep(1000);
-
-                                    const matchedPoints2 = await captureAndMatch({
-                                        deviceId: host,
-                                        region: { top: 68, left: 451, width: 58, height: 61 },
-                                        templateImages: [`${checkGameStartPath}\\check-to-doi.png`],
-                                        matchThreshold: 0.8,
-                                    });
-
-                                    if (matchedPoints2.length > 0) {
-                                        await tap(host, 30, 385);   // click ra ngoai goc 8h
-                                        await tap(host, 30, 385);   // click ra ngoai goc 8h
+                                    if (chayAutoToDoi) {
+                                        // check to doi lai
+                                        await tap(host, 175, 185); // to doi
                                         await sleep(500);
-                                        await tap(host, 60, 190);   // tab nv
-                                    } else {
-                                        await tap(host, 140, 260)  // doi xung quanh
+                                        await tap(host, 175, 185); // to doi
                                         await sleep(1000);
 
-                                        let matchedPoints = await captureAndMatch({
+                                        const matchedPoints2 = await captureAndMatch({
                                             deviceId: host,
-                                            region: { left: 220, top: 80, width: 120, height: 380 },
-                                            templateImages: todoiList,
+                                            region: { top: 68, left: 451, width: 58, height: 61 },
+                                            templateImages: [`${checkGameStartPath}\\check-to-doi.png`],
+                                            matchThreshold: 0.8,
                                         });
-                                        let target = matchedPoints.find(p => p.mathImagePath === TARGET_IMAGE);
 
-                                        if (!target) {
-                                            await swipe(host, 475, 365, 475, 155, 750);
-                                            await sleep(3000);
-                                            matchedPoints = await captureAndMatch({
+                                        if (matchedPoints2.length > 0) {
+                                            await tap(host, 30, 385);   // click ra ngoai goc 8h
+                                            await tap(host, 30, 385);   // click ra ngoai goc 8h
+                                            await sleep(500);
+                                            await tap(host, 60, 190);   // tab nv
+                                        } else {
+                                            await tap(host, 140, 260)  // doi xung quanh
+                                            await sleep(1000);
+
+                                            let matchedPoints = await captureAndMatch({
                                                 deviceId: host,
                                                 region: { left: 220, top: 80, width: 120, height: 380 },
                                                 templateImages: todoiList,
                                             });
-                                            target = matchedPoints.find(p => p.mathImagePath === TARGET_IMAGE);
-                                        }
+                                            let target = matchedPoints.find(p => p.mathImagePath === TARGET_IMAGE);
 
-                                        if (target) {
-                                            await tap(host, target.x + 540 + 220, target.y + 85);
-                                            await sleep(500)
-                                            await tap(host, 30, 385);   // click ra ngoai goc 8h
-                                            await tap(host, 30, 385);   // click ra ngoai goc 8h
-                                        } else {
-                                            await tap(host, 30, 385);   // click ra ngoai goc 8h
-                                            await tap(host, 30, 385);   // click ra ngoai goc 8h
-                                            // await tap(host, 325, 90);   // click tat popup
-
-                                            await sleep(500);
-                                            await tap(host, 60, 190);   // tab nv
-                                            await sleep(1000);
-
-                                            const checkHienThiBanNhiemVuTab = await captureAndMatch({
-                                                deviceId: host,
-                                                region: { top: 42, left: 409, width: 137, height: 57 },
-                                                templateImages: [`${checkGameStartPath}\\tab-nhiem-vu-canh-to-doi.png`],
-                                                matchThreshold: 0.8,
-                                            });
-                                            if (checkHienThiBanNhiemVuTab.length > 0) {
-                                                await tap(host, 855, 60);   // mở/đóng bản đồ
-                                                await sleep(500);
+                                            if (!target) {
+                                                await swipe(host, 475, 365, 475, 155, 750);
+                                                await sleep(3000);
+                                                matchedPoints = await captureAndMatch({
+                                                    deviceId: host,
+                                                    region: { left: 220, top: 80, width: 120, height: 380 },
+                                                    templateImages: todoiList,
+                                                });
+                                                target = matchedPoints.find(p => p.mathImagePath === TARGET_IMAGE);
                                             }
 
-                                            await tap(host, 100, 265);
-                                            await tap(host, 100, 265);
+                                            if (target) {
+                                                await tap(host, target.x + 540 + 220, target.y + 85);
+                                                await sleep(500)
+                                                await tap(host, 30, 385);   // click ra ngoai goc 8h
+                                                await tap(host, 30, 385);   // click ra ngoai goc 8h
+                                            } else {
+                                                await tap(host, 30, 385);   // click ra ngoai goc 8h
+                                                await tap(host, 30, 385);   // click ra ngoai goc 8h
+                                                // await tap(host, 325, 90);   // click tat popup
+
+                                                await sleep(500);
+                                                await tap(host, 60, 190);   // tab nv
+                                                await sleep(1000);
+
+                                                const checkHienThiBanNhiemVuTab = await captureAndMatch({
+                                                    deviceId: host,
+                                                    region: { top: 42, left: 409, width: 137, height: 57 },
+                                                    templateImages: [`${checkGameStartPath}\\tab-nhiem-vu-canh-to-doi.png`],
+                                                    matchThreshold: 0.8,
+                                                });
+                                                if (checkHienThiBanNhiemVuTab.length > 0) {
+                                                    await tap(host, 855, 60);   // mở/đóng bản đồ
+                                                    await sleep(500);
+                                                }
+
+                                                await tap(host, 100, 265);
+                                                await tap(host, 100, 265);
+                                            }
                                         }
                                     }
                                 }
