@@ -677,6 +677,8 @@ async function runPort(indexPort, port, accounts, templatePath) {
                         await tap(host, 30, 385);   // click ra ngoai goc 8h
                         await tap(host, 30, 385);   // click ra ngoai goc 8h
                         await tap(host, 30, 385);   // click ra ngoai goc 8h
+                        await tap(host, 946, 257)
+                        await sleep(1000)
 
                         let checkLogOut = true;
                         while (checkLogOut) {
